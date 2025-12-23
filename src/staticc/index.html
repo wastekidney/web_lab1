@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>web 1</title>
+    <style>
+        /*Стиль для всех таблиц */
+
+        #data-header{
+            border-collapse: separate;
+            border-spacing: 0 2px;
+            border: none;
+            font-family: Serif serif;
+            letter-spacing: 1px;
+            position: absolute;
+
+        }
+        /*Настраиваем подпись для таблицы */
+
+        #data-header caption{
+            caption-side: bottom;
+            padding: 10px;
+            font-weight: lighter;
+            font-size: 14px;
+            color: #a8a8a8;
+        }
+
+
+        /*Настраиваем содержимое ячеек */
+        #data-header thead th{
+            text-align: left;
+            border: none;
+            padding: 10px 15px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        #data-header tbody th,
+        #data-header tbody td,
+        #data-header tfoot tr th,
+        #data-header tfoot tr td
+        {
+            text-align: left;
+            border: none;
+            padding: 10px 15px;
+            font-size: 14px;
+            vertical-align: top;
+            font-weight: normal;
+        }
+
+        /*Цвета для ячеек таблицы */
+        #data-header tfoot{
+        }
+
+
+        #data-header tbody tr:nth-child(even) td {
+        }
+        #data-header tbody tr:nth-child(odd){
+        }
+
+
+        /*закругляем ячейки таблицы, нижнюю часть таблицы сильнее для визуального отделения её от остальной таблицы */
+
+        #data-header thead tr th:first-child,
+        #data-header tbody tr th:first-child,
+        #data-header tbody tr td:first-child{
+            border-radius: 8px 0 0 8px;
+        }
+
+        #data-header thead tr th:last-child,
+        #data-header tbody tr td:last-child{
+            border-radius: 0 8px 8px 0;
+        }
+
+
+        #data-header tfoot tr th:first-child{
+            border-radius: 12px 0 0 12px;
+        }
+
+        #data-header tfoot tr td:last-child{
+            border-radius: 0 12px 12px 0;
+        }
+
+        /*.header {
+    height: 10vh;
+    text-align: center;
+    color: black;
+    font-family: sans-serif;
+    font-size: 15px;
+}*/
+        :root {
+            --text: #555;
+            --background: white;
+            --infieldset-color: white;
+            --fieldset-col:#e6e6fa;
+            --summary-back: hsl(360, 40%, 96%);
+            --link-color : blue;
+            --button-bg: #ffffff;
+            --button-border: #aaa;
+            --button-text: #333;
+            --button-pressed-bg: #dcdcff;
+            --button-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+
+            --table-foot: #E4DAC2;
+            --table-backgr: rgb(255 228 225);
+            --table-cell-even: #EFEEEE;
+            --table-cell-odd: transparent;
+        }
+
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --text: white;
+                --background: dimgrey;
+                --infieldset-color: transapent;
+                --fieldset-col:#2b2b2b ;
+                --summary-back: dimgrey;
+                --link-color: rgb(135 206 235);
+                --button-bg: #3a3a3a;
+                --button-border: #555;
+                --button-text: #f0f0f0;
+                --button-pressed-bg: #505050;
+                --button-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+
+                --table-foot: #FF6961;
+                --table-backgr: #3a3a3a;
+                --table-cell-even: #2a2a2a;
+                --table-cell-odd:#1e1e1e;
+            }
+        }
+
+
+
+
+        .input-block {
+            height: 60vh;
+            width: 100%;
+            border: 2px solid black;
+            border-radius: 10px;
+            background-color: var(--background);
+        }
+
+        .input-header h2 {
+            text-align: center;
+        }
+
+        .input-XYR {
+            display: flex;
+            justify-content: space-between;
+            flex-direction: column;
+            /*  align-items: center; */
+        }
+
+
+
+
+
+        .result-block {
+            height: 50vh;
+            width: 50%;
+            float: left;
+            border: 2px solid black;
+            border-radius: 10px;
+            font-size: 20px;
+            margin-top: 0.4%;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+
+
+
+        body {
+            color: var(--text);
+            background: var(--background);
+            font-family: serif;
+        }
+
+        #result-table {
+            text-align: center;
+            margin: auto;
+            width: 100%;
+            max-width: 100%;
+            border-collapse: separate;
+            font-size: 20px;
+        }
+        #result-table th,
+        #result-table td,
+        #result-table tr {
+            border: 2px solid black;
+            border-radius: 10px;
+        }
+
+
+        #result-table thead th {
+            position: sticky;
+            top: 2px;
+            background-color: var(--background);
+            z-index: 4;
+            border-bottom: 2px solid black;
+            box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .graph-block {
+            height: 75vh;
+            float: right;
+            width: 100%;
+            border: 2px solid black;
+            border-radius: 10px;
+            font-size: 20px;
+        }
+
+        .graph {
+            margin-left: 15%;
+            margin-top: 5%;
+        }
+
+        .input-log-block {
+            margin-top: 10%;
+            height: 5vh;
+            /*float: right;*/
+            width: 100%;
+            border: 2px solid black;
+            border-radius: 10px;
+            font-size: 20px;
+        }
+
+        .graphSVG {
+            width: 100%;
+            height: 100%;
+        }
+
+
+        #data-header {
+            position: relative;
+            display: table;
+            margin: 1em auto;
+            width: 35%;
+            border-collapse: collapse;
+            /*margin-bottom: 12em;*/
+        }
+
+        #data-header thead tr {
+            /*background: var(--summary-back, #f0f0f0);*/
+            font-size: 16px;
+            cursor: default;
+            border-top: 1px solid hsl(195, 53%, 80%);
+            border-bottom: 1px solid hsl(195, 53%, 80%);
+            text-align: left;
+        }
+
+        #data-header thead tr:hover {
+            /*background: hsl(195, 40%, 86%);*/
+        }
+
+        #data-header th,
+        #data-header td {
+            padding: 0.5em;
+            text-align: left;
+        }
+
+        #data-header caption {
+            caption-side: bottom;
+            padding: 0.5em;
+            font-style: italic;
+        }
+
+        #data-header tfoot tr {
+            border-top: 1px solid hsl(195, 53%, 80%);
+        }
+
+
+        #form button[type="submit"]{
+            border: 1px solid #444;
+            border-radius: 4px;
+            background-color: #8a7f8e;
+            color: #f0f0f0;
+            padding: 6px 12px;
+            margin-top: 5%;
+            margin-left:1% ;
+        }
+
+        #form button[type="submit"]:hover{
+            color: darkgray ;
+        }
+
+
+        #form button[type="submit"]:active{
+            background-color: #3e8e41;
+            transform: translateY(2px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        #clear{
+            border: 1px solid red;
+            border-radius: 8px;
+            background-color: #ffa089;
+            color:#efeeee;
+            padding: 6px 12px;
+            float: right;
+            margin-top: 5%;
+            margin-right:1% ;
+        }
+        #clear:hover{
+            color: darkgray ;
+        }
+        #clear:active{
+            background-color: #3e8e41;
+            transform: translateY(2px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+
+
+
+        fieldset {
+            border: 2px solid var(--button-border);
+            border-radius: 12px;
+            padding: 15px;
+            background: var(--fieldset-col);
+            box-shadow: 0 0 15px #2a0033 ;
+            color: var(--text);
+            font-family: serif;
+            margin-left: 3%;
+            max-width: 30%;
+        }
+
+        fieldset:hover {
+            box-shadow: 0 0 15px #cc66ff, 0 0 15px black inset;
+        }
+        legend{
+            padding: 10px;
+            color: var(--text);
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            user-select: none;
+        }
+        span{
+            margin-top: 0.5em;
+            margin-left: 0.1em;
+            margin-right: 0.5em;
+        }
+
+        label>input[type="checkbox"] {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid #8a7f8e;
+            border-radius: 4px;
+            background: var(--infieldset-color);
+            transition: 0.3s;
+            position: relative;
+
+        }
+        label>input[type="checkbox"]:checked+*{
+            color: #7e57c2;
+            font-weight: bolder;
+        }
+
+        label>input[type="checkbox"]:active{
+            transform: scale(0.95) translateY(5px);
+        }
+        label>input[type="checkbox"]:checked::before {
+            content: "";
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: #7e57c2;
+            top: 2px;
+            left: 2px;
+            box-shadow: 0 0 2px #b39ddb;
+            border-radius: 2px;
+
+        }
+
+        input[type="checkbox"]:hover {
+            box-shadow: 0 0 8px #cc66ff;
+            transform: scale(1.1);
+
+        }
+        /*delete*/
+
+        .checkbox{
+            margin-top: 5px;
+            width: fit-content;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /*.checkbox-label{
+            padding-left: 5px;
+        }*/
+        .checkbox-input{
+            appearance: none;
+            position: relative;
+            width: 25px;
+            height: 25px;
+            background: #E4DAC2;
+            box-shadow: inset 0 0 5px rgb(0 0 0 / 0.2);
+            border-radius: 10px;
+            border: 1px solid #FFFFFF;
+
+        }
+
+
+        /*.checkbox-input:checked::after{
+            width: 30px;
+            height: 30px;
+            transition: 500ms;
+        }*/
+        .checkbox-input:disabled{
+            background: #ccc;
+            border-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .checkbox-input:disabled::after{
+            filter: grayscale(100%);
+
+        }
+        /*delete*/
+
+        #r-val{
+            background-color: var(--fieldset-col);
+            border: 2px solid var(--button-border);
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+        #r-val button{
+            flex: 1;
+            margin: 0 0.5rem;
+            padding: 0.6rem 1rem;
+            border: 2px solid transparent;
+            border-radius: 6px;
+            background-color: var(--button-bg);
+            color: inherit;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        #r-val button:hover,
+        #r-val button:focus{
+            background-color: var(--button-pressed-bg);
+            border: 2px solid #FF6961;
+            outline: none;
+        }
+
+        #r-val button:active,
+        #r-val button.checked {
+            background-color: var(--button-pressed-bg);
+            border: solid #FF6961;
+            transform: translateY(2px);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+
+        #y-input {
+            display: flex;
+            flex-direction: column;
+            font-family:serif;
+            font-size: 16px;
+            color: var(--text);
+            margin-top: 3%;
+            margin-bottom: 5%;
+            margin-left: 3%;
+            font-weight: bold;
+            cursor: text;
+            transition: caret-color 0.3s ease-in-out;
+            caret-color: var(--text);
+            padding: 6px 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 0 15px #2a0033 ;
+
+            outline: none;
+
+            background-color: var(--fieldset-col);
+
+        }
+
+        #y-input>input[type="text"]{
+            color: var(--text);
+        }
+
+
+        #y-input:focus {
+            border-color: #3b82f6;
+
+        }
+        .input-Y h3{
+            margin-left: 4%;
+        }
+
+
+        #x-input {
+            display: flex;
+            flex-direction: column;
+            font-family:serif;
+            font-size: 16px;
+            color: var(--text);
+            margin-top: 3%;
+            margin-bottom: 5%;
+            margin-left: 3%;
+            font-weight: bold;
+            cursor: text;
+            transition: caret-color 0.3s ease-in-out;
+            caret-color: var(--text);
+            padding: 6px 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 0 15px #2a0033 ;
+
+            outline: none;
+
+            background-color: var(--fieldset-col);
+
+        }
+
+        #x-input>input[type="text"]{
+            color: var(--text);
+        }
+
+
+        #x-input:focus {
+            border-color: #3b82f6;
+
+        }
+        .input-X h3{
+            margin-left: 4%;
+        }
+
+
+        @keyframes pulse {
+            0% { r: 5; }
+            50% { r: 7; }
+            100% { r: 5; }
+        }
+
+        /* Подсветка строк в таблице */
+        #result-table tbody tr:hover {
+            background-color: rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+<table border="1" cellpadding="3" cellspacing="3" width="100%" class="main-table">
+    <tr>
+        <th colspan=2>
+            <h1>Лабораторная работа №1 по дисциплине «Вэб-программирование»</h1>
+                <table id="data-header">
+                    <thead>
+                    <tr>
+                        <th scope="col">ИСУ</th>
+                        <th scope="col">Группа</th>
+                        <th scope="col">Фамилия</th>
+                        <th scope="col">ИМЯ</th>
+                        <th scope="col">ОТЧЕСТВО</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <th scope="row">466072</th>
+                        <td>P3230</td>
+                        <td>Казакова</td>
+                        <td>Елена</td>
+                        <td>Денисовна</td>
+                    </tr>
+                    </tbody>
+                    <tfoot>
+                    <tr>
+                        <th scope="row" colspan="3"> Принимающий преподаватель:</th>
+                        <td>Воронина</td>
+                        <td>Дарья</td>
+                        <td>Сергеевна</td>
+                    </tr>
+                    </tfoot>
+                </table>
+
+        </th>
+    </tr>
+
+    <tr>
+        <td width="50%" height="70vh">
+            <section id="input-section">
+            <div class="input-block">
+                <div class="input-header">
+                    <h2>Введите X, Y и R</h2>
+                </div>
+                <form id="form" method="post">
+                    <div class="input-XYR">
+<!--                        <fieldset id="xs">-->
+                            <div class="input-X">
+                                <h3>X (-3 ... 5):</h3>
+                                <input type="text" name="x" id="x-input">
+                            </div>
+<!--                        </fieldset>-->
+                        <div class="input-Y">
+                            <h3>Y (-3 ... 5):</h3>
+                            <input type="text" name="y" id="y-input">
+                        </div>
+                        <fieldset class="input-R" id="r-val">
+                            <legend> Select R:</legend>
+                            <label><input class="radio-input" type="radio"  name="r" value="1"><span>1</span></label>
+                            <label><input class="radio-input" type="radio" name="r" value="2"><span>2</span></label>
+                            <label><input class="radio-input" type="radio" name="r" value="3"><span>3</span></label>
+                            <label><input class="radio-input" type="radio" name="r" value="4"><span>4</span></label>
+                            <label><input class="radio-input" type="radio" name="r" value="5"><span>5</span></label>
+
+                        </fieldset>
+                    </div>
+                    <div class="send-button">
+                        <button type="submit" id="send-button">Отправить</button>
+                        <button id =clear>Очистить таблицу</button>
+                    </div>
+                </form>
+            </div>
+                <div class="input-log-block" id="input-log"></div>
+            </section>
+        </td>
+        <td width="50%">
+            <div class="graph-block">
+                <div class="graph">
+                    <svg class="graphSVG" xmlns="http://www.w3.org/2000/svg" width="650" height="650">
+
+                        <line stroke="black" x1="0" x2="600" y1="300" y2="300"/>
+                        <line stroke="black" x1="300" x2="300" y1="0" y2="600"/>
+                        <polygon points="300,0 294,15 306,15" stroke="white"/>
+                        <polygon points="600,300 585,306 585,294" stroke="white"/>
+
+                        <line stroke="#2F4F4F" x1="400" x2="400" y1="310" y2="290"/>
+                        <line stroke="#2F4F4F" x1="500" x2="500" y1="310" y2="290"/>
+
+                        <line stroke="#2F4F4F" x1="200" x2="200" y1="310" y2="290"/>
+                        <line stroke="#2F4F4F" x1="100" x2="100" y1="310" y2="290"/>
+
+                        <line stroke="#2F4F4F" x1="290" x2="310" y1="100" y2="100"/>
+                        <line stroke="#2F4F4F" x1="290" x2="310" y1="200" y2="200"/>
+
+                        <line stroke="#2F4F4F" x1="290" x2="310" y1="400" y2="400"/>
+                        <line stroke="#2F4F4F" x1="290" x2="310" y1="500" y2="500"/>
+
+                        <text x="385" y="280">R/2</text>
+                        <text x="495" y="280">R</text>
+
+                        <text x="90" y="280">-R</text>
+                        <text x="180" y="280">-R/2</text>
+
+                        <text x="320" y="205">R/2</text>
+                        <text x="320" y="105">R</text>
+
+                        <text x="320" y="405">-R/2</text>
+                        <text x="320" y="505">-R</text>
+
+                        <text x="310" y="15">Y</text>
+                        <text x="585" y="290">X</text>
+
+
+                        <rect x="300" y="100" width="100" height="200" fill="#0a0eff" fill-opacity="0.1" stroke="#0c0fff"/>
+
+
+                        <polygon points="200,300 300,300 300,500" fill="#7CFC00" fill-opacity="0.1" stroke="#7CFC00"/>
+
+
+                        <path d="M 400 300 A 100 100, 0, 0, 1, 300 400 L 300 300 Z" fill="#ff0000" fill-opacity="0.1"
+                              stroke="#ff0000"/>
+
+
+                        <circle cx="-300" cy="300" class="dot" id="dot" r="5" visibility="hidden" stroke="black" fill="black"
+                                stroke-opacity="0" fill-opacity="50"></circle>
+                    </svg>
+                </div>
+            </div>
+        </td>
+    </tr>
+
+
+</table>
+
+<div class="container">
+
+    <div class="result-block">
+        <div class="bg-above-thead">
+        </div>
+        <table id="result-table">
+            <thead>
+            <tr>
+                <th>Попадание</th>
+                <th>X</th>
+                <th>Y</th>
+                <th>R</th>
+                <th>Время</th>
+                <th>Время работы (мс)</th>
+            </tr>
+            </thead>
+            <tbody>
+
+            </tbody>
+        </table>
+    </div>
+
+
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
